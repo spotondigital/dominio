@@ -62,6 +62,51 @@
 }
 
 
+
+/* FIX HORIZONTAL OVERFLOW */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* Prevent images from exceeding their containers */
+img {
+    max-width: 100%;
+}
+
+/* Prevent sections from extending beyond viewport */
+section,
+footer,
+header {
+    max-width: 100%;
+}
+
+/* Fix Bootstrap row overflow */
+.container,
+.container-fluid {
+    max-width: 100%;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+
+
 /* FORCE TOP HEADER ALIGNMENT */
 .bg-top {
     width: 100%;
@@ -76,6 +121,7 @@
 .bg-top .container > .row > .col-lg-4 {
     display: flex !important;
     align-items: center !important;
+    justify-content: flex-start;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
@@ -96,23 +142,38 @@
     align-items: center !important;
     padding-top: 15px !important;
     padding-bottom: 15px !important;
+    min-width: 0;
 }
 
 .bg-top .topper .icon {
     display: flex !important;
     align-items: center !important;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 10px;
 }
 
 .bg-top .topper .text {
     display: flex !important;
     flex-direction: column;
     justify-content: center;
+    min-width: 0;
+}
+
+.bg-top .topper .text span {
+    display: block;
+}
+
+.bg-top .topper .text span:last-child {
+    overflow-wrap: anywhere;
 }
 
 .bg-top .btn-primary {
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
-
 
 /* Dominio Consulting Logo */
 .dominio-logo img {
@@ -130,6 +191,23 @@
     margin: 0;
 }
 
+/* Tablet Responsive */
+@media (max-width: 991px) {
+    .bg-top > .container > .row {
+        min-height: auto;
+    }
+
+    .bg-top .container > .row > .col-lg-4 {
+        justify-content: center;
+        padding: 15px 0 !important;
+    }
+
+    .bg-top .col-lg-8 > .row {
+        justify-content: center;
+    }
+}
+
+/* Mobile Responsive */
 @media (max-width: 767px) {
     .dominio-logo img {
         width: 190px;
@@ -138,7 +216,21 @@
     .dominio-logo {
         justify-content: center;
     }
+
+    .bg-top .topper {
+        justify-content: center;
+        padding: 10px 5px !important;
+    }
+
+    .bg-top .container > .row > .col-lg-8 {
+        justify-content: center;
+    }
+
+    .bg-top .btn-primary {
+        margin: 10px auto;
+    }
 }
+
 
 *,
 *::before,
@@ -10117,3 +10209,52 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#1E1F41', endC
     }
 }
 
+
+
+
+/* OUR CLIENTS SECTION */
+.our-clients-section {
+    padding: 80px 0;
+}
+
+.client-logo {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.client-logo img {
+    max-width: 100%;
+    max-height: 125px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.client-logo:hover img {
+    transform: scale(1.07);
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+    .our-clients-section {
+        padding: 55px 0;
+    }
+
+    .client-logo {
+        height: 135px;
+        padding: 8px;
+    }
+
+    .client-logo img {
+        max-height: 110px;
+    }
+}
